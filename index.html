@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broiler Chicken Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fffbeb 0%, #fed7aa 100%);
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 42rem;
+            margin: 2rem auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .icon-wrapper {
+            display: inline-block;
+            padding: 0.75rem;
+            background: #ffedd5;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .icon {
+            width: 2rem;
+            height: 2rem;
+            stroke: #ea580c;
+        }
+
+        h1 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #6b7280;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .dollar-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.25rem;
+            height: 1.25rem;
+            stroke: #9ca3af;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ea580c;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #ea580c;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: #c2410c;
+        }
+
+        .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .results {
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 2px solid #fed7aa;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .results h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-value {
+            font-size: 1.875rem;
+            font-weight: bold;
+        }
+
+        .result-value.orange {
+            color: #ea580c;
+        }
+
+        .result-value.gray {
+            color: #1f2937;
+        }
+
+        .result-value.red {
+            color: #dc2626;
+        }
+
+        .result-subtext {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .profit-card {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .profit-card .result-label,
+        .profit-card .result-subtext {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .note {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 0.5rem;
+        }
+
+        .note p {
+            font-size: 0.875rem;
+            color: #1e40af;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .result-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Header -->
+            <div class="header">
+                <div class="icon-wrapper">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                </div>
+                <h1>Broiler Chicken Calculator</h1>
+                <p class="subtitle">Calculate how many chickens you need to reach your profit goal</p>
+            </div>
+
+            <!-- Input Form -->
+            <div>
+                <div class="form-group">
+                    <label>How much money do you want to make? (Profit)</label>
+                    <div class="input-wrapper">
+                        <svg class="dollar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <input type="number" id="targetProfit" placeholder="Enter target profit" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>How much will you sell each chicken for?</label>
+                    <div class="input-wrapper">
+                        <svg class="dollar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <input type="number" id="sellingPrice" placeholder="Enter selling price per chicken" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculateChickens()">Calculate</button>
+                    <button class="btn-secondary hidden" id="resetBtn" onclick="reset()">Reset</button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results" id="results">
+                <h2>Your Business Plan</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-label">Chickens Needed</div>
+                        <div class="result-value orange" id="chickensNeeded">0</div>
+                        <div class="result-subtext">broilers</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Total Revenue</div>
+                        <div class="result-value gray" id="totalRevenue">$0.00</div>
+                        <div class="result-subtext" id="pricePerChicken">@ $0.00 per chicken</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Estimated Costs</div>
+                        <div class="result-value red" id="totalCosts">$0.00</div>
+                        <div class="result-subtext">70% of revenue (feed, housing, etc.)</div>
+                    </div>
+
+                    <div class="result-card profit-card">
+                        <div class="result-label">Your Profit</div>
+                        <div class="result-value" id="profit">$0.00</div>
+                        <div class="result-subtext">30% profit margin</div>
+                    </div>
+                </div>
+
+                <div class="note">
+                    <p><strong>Note:</strong> This calculation assumes a standard 30% profit margin typical in broiler chicken farming. Actual results may vary based on market conditions, feed costs, and management practices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PROFIT_MARGIN = 0.30; // 30% profit margin
+
+        function calculateChickens() {
+            const profit = parseFloat(document.getElementById('targetProfit').value);
+            const price = parseFloat(document.getElementById('sellingPrice').value);
+
+            if (!profit || !price || profit <= 0 || price <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            // If profit margin is 30%, then profit = 0.30 * revenue
+            // So revenue = profit / 0.30
+            const totalRevenue = profit / PROFIT_MARGIN;
+            
+            // Number of chickens = total revenue / price per chicken
+            const chickensNeeded = Math.ceil(totalRevenue / price);
+            
+            // Calculate actual totals
+            const actualRevenue = chickensNeeded * price;
+            const actualProfit = actualRevenue * PROFIT_MARGIN;
+            const totalCosts = actualRevenue - actualProfit;
+
+            // Display results
+            document.getElementById('chickensNeeded').textContent = chickensNeeded.toLocaleString();
+            document.getElementById('totalRevenue').textContent = '$' + actualRevenue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('pricePerChicken').textContent = '@ $' + price.toFixed(2) + ' per chicken';
+            document.getElementById('totalCosts').textContent = '$' + totalCosts.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('profit').textContent = '$' + actualProfit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+            document.getElementById('results').classList.add('show');
+            document.getElementById('resetBtn').classList.remove('hidden');
+        }
+
+        function reset() {
+            document.getElementById('targetProfit').value = '';
+            document.getElementById('sellingPrice').value = '';
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('resetBtn').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
